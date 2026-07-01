@@ -1,0 +1,41 @@
+# Central configuration for the song-energy-prediction pipeline.
+# Paths are resolved relative to the repository root unless absolute.
+
+seed: 15072
+target: Energy
+
+paths:
+  data_dir: data
+  results_dir: results
+  files:
+    df1: df1.csv          # 950 rows, 4 of 9 features
+    df2: df2.csv          # 50 rows, all 9 features
+    dfval: dfval.csv      # 4000 rows, validation only (never used for fitting)
+    xtest: Xtest.csv      # held-out test, predictions only
+
+imputation:
+  max_iter: 15            # IterativeImputer iterations
+  n_multiple: 5           # number of imputations for the multiple-imputation track
+
+# Hyperparameter search spaces for the model suite.
+model_suite:
+  alpha_grid:             # shared logspace grid for Lasso / Ridge / ElasticNet
+    log_min: -3
+    log_max: 1
+    num: 25
+  cv_folds_linear: 10
+  cv_folds_ensemble: 5
+  elasticnet_l1_ratio: [0.1, 0.3, 0.5, 0.7, 0.9]
+  cart_ccp_alpha:
+    min: 0.0
+    max: 0.04
+    num: 21
+  random_forest:
+    n_estimators: 500
+    min_samples_leaf: [1, 5, 10]
+  xgboost:
+    n_estimators: 400
+    max_depth: [3, 5]
+    learning_rate: [0.05, 0.1]
+    colsample_bytree: [0.7, 1.0]
+    min_child_weight: [1, 5]
